@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiaWell – Delete your account</title>
+<style>
+  :root { --blue:#0B74E5; --teal:#67C4BA; --text:#1f2933; --muted:#5f6c7b; --line:#e4e9ef; --red:#d64545; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; color:var(--text); line-height:1.6; background:#f7f9fb; }
+  header { background:linear-gradient(110deg, var(--blue), var(--teal)); color:#fff; padding:40px 20px 36px; }
+  header .wrap, main { max-width:720px; margin:0 auto; }
+  header h1 { margin:0 0 6px; font-size:28px; }
+  header p { margin:0; opacity:.92; }
+  main { background:#fff; padding:28px 24px 44px; margin-top:-16px; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,.05); }
+  h2 { font-size:19px; margin:30px 0 8px; }
+  ol li, ul li { margin-bottom:6px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:18px; margin:14px 0; }
+  label { display:block; font-weight:600; margin:14px 0 6px; font-size:15px; }
+  input, select, textarea { width:100%; padding:11px 12px; border:1px solid #cfd8e3; border-radius:8px; font:inherit; }
+  input:focus, select:focus, textarea:focus { outline:2px solid #b9d8ff; border-color:var(--blue); }
+  .check { display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-weight:400; }
+  .check input { width:auto; margin-top:5px; }
+  button { margin-top:20px; background:var(--red); color:#fff; border:0; border-radius:8px; padding:13px 20px; font:inherit; font-weight:600; cursor:pointer; width:100%; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .muted { color:var(--muted); font-size:14px; }
+  .ok { display:none; background:#ecfaf3; border-left:4px solid #2e9e6a; padding:12px 14px; border-radius:6px; margin-top:16px; }
+  a { color:var(--blue); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Delete your DiaWell account</h1>
+  <p>DiaWell by Shishir Shastry BH &nbsp;·&nbsp; ai.diawell.app</p>
+</div></header>
+
+<main>
+<p>You can ask us to delete your DiaWell account and the data linked to it at any time. You don’t need to give a reason.</p>
+
+<h2>Option 1: In the app</h2>
+<ol>
+  <li>Open DiaWell and sign in.</li>
+  <li>Go to <strong>Profile</strong>.</li>
+  <li>Tap <strong>Delete account</strong> and confirm.</li>
+</ol>
+
+<h2>Option 2: Request it here</h2>
+<p>If you no longer have the app, or can’t sign in, send us a request below. Use the mobile number or email you signed up with so we can find your account.</p>
+
+<div class="card">
+  <form id="del" novalidate>
+    <label for="contact">Registered mobile number or email</label>
+    <input id="contact" name="contact" required placeholder="e.g. 98765 43210 or name@example.com" autocomplete="email">
+
+    <label for="role">I use DiaWell as a</label>
+    <select id="role" name="role">
+      <option>Patient</option>
+      <option>Doctor</option>
+    </select>
+
+    <label for="what">What would you like deleted?</label>
+    <select id="what" name="what">
+      <option>My whole account and all my data</option>
+      <option>Only some of my data (please describe below)</option>
+    </select>
+
+    <label for="notes">Anything else? (optional)</label>
+    <textarea id="notes" name="notes" rows="3" placeholder="For example: delete only my food photos"></textarea>
+
+    <label class="check"><input type="checkbox" id="confirm"> I understand that deleting my account is permanent and my records cannot be recovered.</label>
+
+    <button type="submit" id="send" disabled>Send deletion request</button>
+    <p class="muted">This opens your email app with the request filled in. Press send there.
+      You can also email <a href="mailto:shishir@wonderzen.ai?subject=DiaWell%20account%20deletion%20request">shishir@wonderzen.ai</a> directly.</p>
+  </form>
+  <div class="ok" id="ok">Thank you. Once you send the email, we will verify that the account is yours, usually by sending a one-time code to your registered number or email, and confirm when the deletion is done.</div>
+</div>
+
+<h2>What gets deleted</h2>
+<ul>
+  <li>Your account and sign-in details (mobile number, email)</li>
+  <li>Your profile details and profile photo</li>
+  <li>All health records: blood sugar, insulin, blood pressure, height, weight and BMI, meals, reminders</li>
+  <li>All photos and files: meal, prescription, report and foot pictures</li>
+  <li>For doctors: your doctor profile</li>
+</ul>
+
+<h2>What we may keep, and for how long</h2>
+<ul>
+  <li>Prescriptions a doctor wrote may be kept in the doctor’s clinical records where the law requires it.</li>
+  <li>Basic records needed for legal, security or fraud-prevention reasons may be kept for up to <strong>90 days</strong> and then deleted, unless the law requires a longer period.</li>
+</ul>
+<p>We complete deletion within <strong>30 days</strong> of verifying your request. Data saved on your phone is removed when you uninstall the app.</p>
+
+<p class="muted">Questions? Contact <a href="mailto:shishir@wonderzen.ai">shishir@wonderzen.ai</a>. Read our <a href="https://shishirshastry.github.io/diawell-legal/privacy.html">Privacy Policy</a>.</p>
+</main>
+
+<script>
+  const confirmBox = document.getElementById('confirm');
+  const send = document.getElementById('send');
+  const contact = document.getElementById('contact');
+  const update = () => { send.disabled = !(confirmBox.checked && contact.value.trim().length >= 5); };
+  confirmBox.addEventListener('change', update);
+  contact.addEventListener('input', update);
+
+  document.getElementById('del').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const body = [
+      'Please delete my DiaWell account.',
+      '',
+      'Registered mobile/email: ' + contact.value.trim(),
+      'Role: ' + document.getElementById('role').value,
+      'Request: ' + document.getElementById('what').value,
+      'Notes: ' + (document.getElementById('notes').value.trim() || '-'),
+    ].join('\n');
+    window.location.href = 'mailto:shishir@wonderzen.ai'
+      + '?subject=' + encodeURIComponent('DiaWell account deletion request')
+      + '&body=' + encodeURIComponent(body);
+    document.getElementById('ok').style.display = 'block';
+  });
+</script>
+</body>
+</html>
